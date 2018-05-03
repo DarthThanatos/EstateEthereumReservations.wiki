@@ -1,6 +1,6 @@
 # System do zarządzania okazjonalnym najmem nieruchomości (wynajem na pojedyncze dni) z płatnością kryptowalutą i gwarancją Smart Contracts.
 
-## Działanie protokołu ethereum.
+## Działanie protokołu ethereum
 
 O sieci utworzonej w oparciu o protokół Ethereum można powiedzieć, że jest rozproszonym procesorem globalnego, światowego zasięgu. Sieć tą można też uznać za rozproszoną, transakcyjną bazę danych. Wykorzystuje rozpowszechniony przez kryptowaluty (np. bitcoin) pomysł łańcucha bloków (ang. blockchain), który z technicznego punktu widzenia jest linked listą struktur danych.
 
@@ -14,13 +14,13 @@ Smart Contracts posiadają agentową naturę - tzn. czuwają w uśpieniu, budzon
 
 Kontrakty są publikowane w skompilowanej postaci, posiadają swój własny adres (przestrzeń adresowa użytkowników i kontraktów jest wspólna), natomiast pisze się je w specjalnych językach programowania. Istnieje kilka odmian tych języków, m.in. Solidity (ze składnią przypominającą java script). Języki te umożliwiają wyrażenie dużej ilości mechanizmów znanych z programowania strukturalnego (pętle, wyrażenia warunkowe, struktury, tablice) i obiektowego (pola, modyfikatory dostępu, konstruktory, metody), a także implementację wzorca Observer - programista może wyspecyfikować, że po osiągnięciu pewnego miejsca w kodzie (w tym kontekście pełniącego rolę Observable'a) emitowany jest tzw. event, o czym zostają w wydajny sposób powiadomieni subskrybenci (Observers) zarejestrowani na otrzymywanie tego typu eventów. Należy jednak pamiętać, że te języki (przynajmniej na ten moment) są stosunkowo ograniczone w porównaniu z pełnoprawnymi językami obiektowymi takimi jak Java, Python itp. (przykładowo, w Solidity stringi posiadają szereg restrykcji jako typy zmiennej długości, nie można zwracać tablic o wymiarze większej niż 1, nie można zwracać struktury - należy ją "rozkawałkować" w samym kontrakcie itp.). Prawdopodobnie jest to związane z pewną niedojrzałością protokołu (istnieje dopiero niedługi czas) i w przyszłości zaczną oferować więcej mechanizmów, natomiast na moment obecny programista musi być świadomy tego, że może być zmuszony do zaimplementowania obejść niektórych niedogodności, które standardowe języki programowania dawno temu obeszły. Nie zmienia to jednak faktu, że nawet z tymi ograniczeniami ekspresywność Smart Contracts pozwala na implementację pokaźnej ilości systemów. 
 
-## Ethereumj i eth-contract-api:
+## Ethereumj i eth-contract-api
 Ethereumj jest niskopoziomową implementacją protokołu ethereum w języku Java. Pozwala specyfikować zawartość informacji wysyłanych społeczności Ethereum na poziomie bajtowym. 
 
 Z kolei eth-contract-api wykorzystuje Ethereumj jako swój silnik, opakowuje go i dostarcza wysokopoziomowego interfejsu do zarządzania kontami, adresami oraz etherem.
 Udostępnia mechanizmy zdefiniowania tzw. proxy, który pozwala klientowi zmapować struktury danych występujących w składni Solidity na typy Javowe oraz odwoływać się do nich z poziomu Javy. Z punktu widzenia użytkownika, użycie funkcji kontraktu odbywa się poprzez wywołanie metody publicznej interfejsu zdefiniowanego wcześniej i powiązanego przez api z nazwą skompilowanego kontraktu - wspomniany proxy jest implementacją intefejsu, która marshaluje argumenty metody, nawiązuje połaczenie ze społecznością Ethereum, i wysyła wiadomość aby wykonać funkcję kontraktu z wyspecyfikowanymi argumentami oraz rozlicza się z etheru wymaganego za operację. 
 
-## Architektura prototypu.
+## Architektura prototypu
 Prototyp posiada charakter CLI (Command Line Interface), pobiera od użytkownika kolejne komendy i parsuje je, sprawdza poprawność argumentów i po roznpoznaniu nazwy komendy wywołuje odpowiadający jej kod. Każda komenda posiada określoną specyfikację, opis każdej można uzyskać z poziomu samej aplikacji wpisując w dowolnym momencie polecenie "help".
 W paczce "commands" znajdują się implementacje wszystkich komend. Ponieważ komend jest wiele już w tym momencie, a nie można wykluczać późniejszczego rozwoju prototypu, zastosowano wzorzec Command do decouplingu wołającego kod i zawartości kodu komend - dzięki zastosowanemu wzorcowi komendy mają wspólny interfejs dostosowany tak, aby można było z łatwością dodawać nowe komponenty. Mechanizmy aplikacji dbają o to, aby komendy posiadały sparsowany tekst aktualnie wprowadzony przez użytkownia. Konkretna metoda po wywołaniu może przetwarzać go swobodnie, żądać odpowiedniej liczby argumentów od użytkownika, udostępniać żądane i opcjonalne argumenty w postaci czytelnej dla człowieka, oraz przekazywać w jednolity sposób opis/specyfikację zadania, za które są odpowiedzialne (to ostanie posiada dodatkowy atut samo-dokumentacji, gdyż architektura systemu wymusza, by szczegóły zadania były zahardcodowane w samej komendzie, przez co można rozeznać się w kodzie nawet bez sięgania do zewnętrznych dokumentacji). 
  
@@ -55,7 +55,7 @@ Eventy te są produkowane po dokonaniu transakcji rezerwacji, anulowania rezerwa
 Mechanizm płatności jest kontrolowany poprzez timery. Z chwilą rezerwacji i opublikowania eventu rezerwacji, z rezerwacją wiąże się pewien czas, w ramach którego użytkownik musi opłacić dany dzień w całości, inaczej jego rezerwacja zostanie anulowana przez właściciela. Ten timer jest odnawiany za każdym razem, gdy czas upłynie i całość należności za dzień w chwili sprawdzenia została przelana na konto właściciela (co jest równoznaczne z przedłużeniem rezerwacji). Zwróćmy uwagę na to, że coin.sol kontroluje, aby nie zapłacono więcej niż wymagane za dzień - kontaktuje się w tym celu z reservations.sol i prosi o podanie odpowiednie kwoty. Można płacić w ratach (niekoniecznie całość od razu), byle zapłacić całość przed kontrolą. Timer jest implementowany w oparciu o bibliotekę RxJava. Timer jest anulowany, gdy użytkownik zrezygnował z rezerwacji przed kontrolą. Za każdym razem, gdy kontrola "przyłapie" użytkownika na niezapłaceniu należności w pełni, miotany jest event ReservationCanceled.
 
 
-## Instrukcja. Dostępne funkcjonalności.
+## Instrukcja. Dostępne funkcjonalności
 Użytkownik uruchamia aplikację i znajduje się w trybie REPL linii komend. 
 Linia komend obsługuje autodopełnienie i wypisanie komen po naciśnięciu klawisza TAB. Niestety prototyp nie obejmuje przeglądania historii komend strzałkami góra-dół.
 Po starcie poleca się wpisanie komendy help, która listuje wszystkie możliwe komendy wraz z ich argumentami obowiązkowymi i opcjonalnymi (te drugie w kwadratowych nawiasach) oraz opis do czego dana komenda służy. 
