@@ -1,4 +1,4 @@
-System do zarządzania okazjonalnym najmem nieruchomości (wynajem na pojedyncze dni) z płatnością kryptowalutą i gwarancją Smart Contracts.
+# System do zarządzania okazjonalnym najmem nieruchomości (wynajem na pojedyncze dni) z płatnością kryptowalutą i gwarancją Smart Contracts.
 
 Działanie protokołu ethereum.
 
