@@ -57,7 +57,7 @@ Mechanizm płatności jest kontrolowany poprzez timery z poziomu klasy PaymentTr
 
 ## Instrukcja. Dostępne funkcjonalności.
 Użytkownik uruchamia aplikację i znajduje się w trybie REPL linii komend. 
-Linia komend obsługuje autodopełnienie i wypisanie komen po naciśnięciu klawisza TAB. Niestety prototyp nie obejmuje przeglądania historii komend strzałkami góra-dół.
+Linia komend obsługuje autodopełnienie i wypisanie komend po naciśnięciu klawisza TAB. Niestety prototyp nie obejmuje przeglądania historii komend strzałkami góra-dół.
 Po starcie poleca się wpisanie komendy help, która listuje wszystkie możliwe komendy wraz z ich argumentami obowiązkowymi i opcjonalnymi (te drugie w kwadratowych nawiasach) oraz opis do czego dana komenda służy. 
 Nawigacja następuje poprzez wpisanie odpowiedniej komendy i wpisanie jego argumentów odpowiednich typów (string, int). Niektóre komendy, tj. te diagnostyczne, obsługują opcjonalne argumenty, które, jeśli są poprawne, printują informacje dot. określonego rekordu w bazie, a nie całość (np. jeśli użytkownik wprowadzi komendę ccb imię, to jeśli istnieje użytkownik o nazwie imię, aplikacja wypisuje informacje o obecnym balansie spersonalizowanej waluty dla użytkownika o nazwie imię. ccb to mnemonik od current currency balance - większość komend posiada takie mnemoniki w ramach nazw w celu oszczędności zarówno użytkownika, jak i programisty :) ). 
 Jeśli nastąpi wpisanie nazwy nieskojarzonej z żadną komendą lub związaną z komendą niewystępującą w obecnym kontekście, użytkownik zostanie o tym poinformowany. Jeśli wprowadzona zostanie dobra nazwa, ale o niewłaściwej ilości argumentów, lub o ich niewłaściwych typach, także pojawi się odpowiedni komunikat. 
